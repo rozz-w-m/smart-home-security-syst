@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "author": "Roseline Macharia",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 178.8,
+      "left": -380.2,
+      "attrs": { "color": "red" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": 6, "left": -380.2, "attrs": { "color": "green" } },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -86.1, "left": -168.6, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 146.4,
+      "left": 222.6,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -41.6,
+      "left": 178.4,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": 32.8, "left": -285.78, "attrs": {} },
+    { "type": "wokwi-junction", "id": "j1", "top": 120, "left": -91.2, "attrs": {} },
+    { "type": "wokwi-junction", "id": "j2", "top": 177.6, "left": -62.4, "attrs": {} },
+    { "type": "wokwi-junction", "id": "j3", "top": 24, "left": 139.2, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 234.35,
+      "left": -297.6,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 138.35,
+      "left": -326.4,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v19.2", "h158.21" ] ],
+    [ "pir1:OUT", "esp:13", "green", [ "v0" ] ],
+    [ "j1:J", "pir1:GND", "black", [ "v0" ] ],
+    [ "j1:J", "dht1:GND", "black", [ "v0" ] ],
+    [ "esp:GND.1", "j1:J", "black", [ "h0" ] ],
+    [ "pir1:VCC", "j2:J", "red", [ "v0" ] ],
+    [ "lcd1:VCC", "j2:J", "red", [ "h0" ] ],
+    [ "esp:5V", "j2:J", "red", [ "h0" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v0" ] ],
+    [ "bz1:2", "esp:12", "green", [ "v0" ] ],
+    [ "esp:GND.2", "bz1:1", "black", [ "v0" ] ],
+    [ "led1:A", "esp:14", "green", [ "h340.61" ] ],
+    [ "led1:C", "r1:1", "black", [ "v0" ] ],
+    [ "j3:J", "lcd1:GND", "black", [ "v0" ] ],
+    [ "esp:GND.3", "j3:J", "black", [ "h0" ] ],
+    [ "r1:2", "j3:J", "black", [ "v28.8", "h354" ] ],
+    [ "led2:C", "r2:1", "black", [ "v0" ] ],
+    [ "r2:2", "j1:J", "black", [ "h181.2" ] ],
+    [ "led2:A", "esp:27", "green", [ "v0" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h0" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
